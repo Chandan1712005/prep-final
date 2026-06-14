@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useUser } from '@clerk/react';
 import {
   TrendingUp,
   Users,
@@ -54,8 +53,7 @@ const StatCard = ({ icon: Icon, label, value, trend, color }: any) => (
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user, isLoaded } = useUser();
-  const displayName = isLoaded && user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || 'Candidate' : 'Candidate';
+  const displayName = 'Candidate';
 
   return (
     <div className="space-y-8">
